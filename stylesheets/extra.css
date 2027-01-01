@@ -1,0 +1,330 @@
+/* Black and white theme */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #000;
+  --md-primary-fg-color--light: #000;
+  --md-primary-fg-color--dark: #000;
+  --md-primary-bg-color: #fff;
+  --md-accent-fg-color: #4a6fa5;   /* hover: the main site's blue */
+  --md-typeset-a-color: #4a6fa5;   /* links in text: blue, as on the main site */
+}
+[data-md-color-scheme="slate"] {
+  /* neutral greys only: Material's slate tints everything via --md-hue */
+  --md-default-bg-color: #0b0b0b;
+  --md-default-bg-color--light: rgba(11, 11, 11, 0.54);
+  --md-default-bg-color--lighter: rgba(11, 11, 11, 0.26);
+  --md-default-bg-color--lightest: rgba(11, 11, 11, 0.07);
+  --md-default-fg-color: rgba(255, 255, 255, 0.87);
+  --md-default-fg-color--light: rgba(255, 255, 255, 0.62);
+  --md-default-fg-color--lighter: rgba(255, 255, 255, 0.32);
+  --md-default-fg-color--lightest: rgba(255, 255, 255, 0.12);
+  --md-code-bg-color: #161616;
+  --md-code-fg-color: #d6d6d6;
+  --md-typeset-color: rgba(255, 255, 255, 0.87);
+  --md-typeset-table-color: rgba(255, 255, 255, 0.12);
+  --md-typeset-kbd-color: #1f1f1f;
+  --md-footer-bg-color: #000;
+  --md-footer-bg-color--dark: #000;
+  --md-shadow-z1: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.5);
+  --md-primary-fg-color: #000;
+  --md-primary-fg-color--light: #000;
+  --md-primary-fg-color--dark: #000;
+  --md-primary-bg-color: #fff;
+  --md-accent-fg-color: #fff;
+  --md-typeset-a-color: #e6e6e6;
+}
+.md-typeset a { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+.md-typeset a:hover, .md-typeset a:focus { color: #2d3436; }
+
+/* Inter, with an unambiguous l (tail) and I (serifs): matters in maths and names */
+body { font-feature-settings: "kern", "liga", "cv05", "cv08"; }
+
+/* Site name sits at the top left of the header on desktop; hide the duplicate
+   at the top of the left nav there (the phone menu keeps it) */
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary > .md-nav__title { display: none; }
+}
+/* no logo anywhere */
+.md-header__button.md-logo { display: none !important; }
+
+/* Anchored headings land below the fixed header, whichever way they are reached */
+.md-typeset h2[id], .md-typeset h3[id] { scroll-margin-top: calc(var(--wiki-hh) + 24px); }
+
+/* Wider content so 88-character code lines fit; wrap anything longer instead of scrolling */
+.md-grid { max-width: 76rem; }
+.md-typeset pre > code { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Phones and small tablets: keep code lines intact and scroll sideways instead,
+   so indentation stays readable */
+@media screen and (max-width: 59.984375em) {
+  .md-typeset pre > code { white-space: pre; overflow-wrap: normal; }
+}
+
+/* Search results: stay inside the bar's width, wrap long words, short teasers,
+   bounded list height */
+.md-search__output { overflow-x: hidden; }
+.md-search__scrollwrap { overflow-x: hidden; }
+@media screen and (min-width: 60em) {
+  .md-search__scrollwrap { max-height: 60vh; }
+}
+.md-search-result__link,
+.md-search-result__article,
+.md-search-result__teaser,
+.md-search-result h1,
+.md-search-result h2 { overflow-wrap: anywhere; min-width: 0; }
+.md-search-result__teaser {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  max-height: none;
+}
+
+/* One highlight style in the nav: bold, in the text colour (Material's black palette
+   otherwise turns active links blue in dark mode). No colour change on focus. */
+[data-md-color-scheme="default"][data-md-color-primary="black"] { --md-typeset-a-color: #4a6fa5 !important; --md-accent-fg-color: #4a6fa5 !important; }
+[data-md-color-scheme="slate"][data-md-color-primary="black"] { --md-typeset-a-color: #e6e6e6 !important; --md-accent-fg-color: #fff !important; }
+.md-nav--primary .md-nav__link:focus:not(.md-nav__link--active) { color: inherit; }
+
+/* Selected item: same look in the left nav and the right contents -
+   bold, black in light mode, blue in dark mode */
+[data-md-color-scheme="default"] { --wiki-active: #000; }
+[data-md-color-scheme="slate"] { --wiki-active: #6ea2ff; }
+.md-nav--primary .md-nav__link--active:not(.md-nav--secondary .md-nav__link),
+.md-nav--primary .md-nav__link--active:not(.md-nav--secondary .md-nav__link):hover,
+.md-nav--secondary .md-nav__link.wiki-toc-active {
+  color: var(--wiki-active) !important;
+  /* real semibold (crisp); the slightly tighter spacing keeps the label about
+     as wide as before, so it does not re-wrap when selected */
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+/* search highlights on the page */
+.md-typeset mark { background: rgba(255, 214, 0, 0.45); color: inherit; border-radius: 2px; }
+
+/* No logo icon at the top of the mobile menu either */
+.md-nav__title .md-nav__button.md-logo { display: none; }
+
+/* Phones: page text one step smaller (16 px -> 15 px). The search box is already
+   18 px, above the 16 px under which iPhone Safari zooms in on focus. */
+@media screen and (max-width: 59.984375em) {
+  .md-typeset { font-size: 0.75rem; }
+}
+
+/* Scrolling a side pane to its end must not carry on scrolling the page */
+.md-sidebar__scrollwrap { overscroll-behavior: contain; scrollbar-gutter: stable; }
+
+/* Side panes stay at the same height whether the page is scrolled or not:
+   Material's 1.5rem gap above the main area made them sit lower at the top of a
+   page and jump up once it scrolled. Move that gap into the content instead. */
+@media screen and (min-width: 60em) {
+  .md-main__inner { margin-top: 0; }
+  .md-content__inner { padding-top: 2.1rem; }
+}
+
+/* Left pane a little wider on desktop so category names such as
+   "Data Structures & Algorithms" always fit on one line */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary { width: 13.5rem; }
+}
+
+/* The page's own scrollbar: always keep its space, so going between short and
+   long pages never shifts the layout sideways */
+@media screen and (min-width: 48em) { html { scrollbar-gutter: stable; } }
+/* (desktop only: phone scrollbars float over the page, and a reserved strip
+   there would push the centred header off-centre) */
+
+/* used briefly on page load so restored dropdowns do not animate */
+.wiki-no-anim, .wiki-no-anim *, .wiki-no-anim *::before, .wiki-no-anim *::after { transition: none !important; animation: none !important; }
+
+/* Right-hand contents: no grey for sections already scrolled past; only the
+   current section is highlighted */
+.md-nav--secondary .md-nav__link--passed:not(.md-nav__link--active) { color: inherit; }
+
+/* No footer bar at the bottom of pages */
+.md-footer { display: none; }
+
+/* Right-hand contents: highlight comes only from our own tracking (wiki-toc-active);
+   Material's own active marker there is neutralised so the two never disagree */
+.md-nav--secondary .md-nav__link--active:not(.wiki-toc-active) { color: inherit !important; font-weight: inherit; letter-spacing: normal; }
+
+/* Phone menu: each panel's title bar is a single compact row (Material reserves
+   a tall area for the logo, which we do not show) */
+@media screen and (max-width: 76.234375em) {
+  /* same height as the header bar, so the menu's top row lines up with it */
+  /* long names wrap onto a second line instead of being cut off */
+  .md-nav--primary .md-nav__title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    height: auto;
+    min-height: 2.4rem;
+    padding: 0.6rem 0.8rem 0.6rem 2.4rem;
+    line-height: 1.3;
+    white-space: normal;
+  }
+  .md-nav--primary .md-nav__title[for="__drawer"] { padding-left: 0.8rem; }
+  .md-nav--primary .md-nav__title .md-nav__icon { top: 0.4rem; }
+}
+
+/* Phone menu starts just below the header instead of covering it */
+@media screen and (max-width: 76.234375em) {
+  .md-sidebar--primary { top: var(--wiki-hh); height: calc(100% - var(--wiki-hh)); }
+  .md-overlay { top: var(--wiki-hh); }
+  [data-md-toggle="drawer"]:checked ~ .md-overlay { height: calc(100% - var(--wiki-hh)); }
+}
+
+/* "Back to top": full-strength text from the start (Material uses a faded grey) */
+.md-top { color: var(--md-default-fg-color); }
+
+/* ---------- Header: same look as bbanar2.github.io ----------
+   Inter, #fafafa, links #2d3436, hover/active #4a6fa5 with a 4px bar sliding in,
+   about 59px tall (52px on phones). Sizes in px: the two sites use different rem. */
+:root { --wiki-hh: 52px; --wiki-mh: 16px; }
+@media screen and (min-width: 48em) { :root { --wiki-hh: 59px; --wiki-mh: 18px; } }
+
+.md-header.wiki-header {
+  background: #fafafa; color: #2d3436;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: none;
+}
+/* the header bar (full window width, sticky = positioned) anchors the links,
+   not the inner column, which is narrower than the window on wide screens */
+.wiki-header .md-header__inner {
+  position: static; height: calc(var(--wiki-hh) - 1px);
+  padding: 0 0.2rem; align-items: center;
+}
+.wiki-header .md-header__button { color: #2d3436; }
+.wiki-header .md-header__button:hover { opacity: 1; color: #4a6fa5; }
+
+/* the links sit where they sit on the main site: same box model as its masthead
+   (centred column, links in an 83% column floated right, inline-block items whose
+   whitespace adds a space between them, the empty bold title slot first) */
+.wiki-masthead {
+  position: absolute; left: 0; right: 0; top: 0;
+  max-width: 925px; margin: 0 auto; padding: calc(var(--wiki-mh) / 4) var(--wiki-mh);
+  pointer-events: none;
+  font-family: "Inter", -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: var(--wiki-mh); line-height: 1.7; letter-spacing: -0.01em; font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+@media screen and (min-width: 80em) { .wiki-masthead { max-width: 1280px; } }
+.wiki-masthead::after { content: ""; display: table; clear: both; }
+.wiki-masthead ul { display: table; margin: 0; padding: 0; list-style: none; text-align: left; pointer-events: auto; }
+@media screen and (min-width: 57.8125em) { .wiki-masthead ul { width: 83.0508474576%; float: right; } }
+.wiki-masthead li { display: inline-block; vertical-align: middle; white-space: nowrap; margin: 0; }
+.wiki-masthead__spacer { padding-right: 2em; font-weight: 700; }
+.wiki-masthead__spacer::before { content: ""; display: block; margin-right: 1em; }
+.wiki-masthead a {
+  position: relative; display: block; margin: 0 1em; padding: 0.5em 0;
+  color: #2d3436; text-decoration: none;
+}
+.wiki-masthead li:last-child a { margin-right: 0; }
+/* hover: only a soft colour change to blue, as on the main site */
+.wiki-masthead a { transition: color 0.15s ease; }
+.wiki-masthead a:hover { color: #4a6fa5; }
+.wiki-masthead .wiki-masthead__active a { color: #2d3436; font-weight: 600; }
+.wiki-masthead .wiki-masthead__active a:hover { color: #4a6fa5; }
+
+/* phones: the links sit in the header row between the menu button and the
+   search icon (in normal flow, so they can never run under the search icon) */
+@media screen and (max-width: 47.984375em) {
+  .wiki-masthead {
+    position: static; max-width: none; margin: 0; padding: 0 0 0 0.2rem;
+    flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: center;
+  }
+  /* the four links start right after the menu icon, at the main site's size; they do
+     not all fit before the search icon, so the row scrolls sideways (no scrollbar
+     shown) and the last link is cut off at the search icon */
+  .wiki-masthead { justify-content: flex-start; }
+  .wiki-masthead ul {
+    display: flex; flex: 1 1 auto; min-width: 0; white-space: nowrap;
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .wiki-masthead ul::-webkit-scrollbar { display: none; }
+  .wiki-masthead li { flex: none; }
+  .wiki-masthead__spacer { display: none !important; }
+  .wiki-masthead a { margin: 0 0.6em; }
+  .wiki-masthead li:nth-child(2) a { margin-left: 0; }
+}
+
+/* search: on the right, compact until clicked, then wider; light like the header */
+@media screen and (min-width: 60em) {
+  .wiki-header .md-search { margin-left: auto; position: relative; z-index: 1; }
+}
+@media screen and (min-width: 60em) { .wiki-header .md-search { margin-right: 0.6rem; } }
+@media screen and (min-width: 60em) {
+  .wiki-header .md-search__inner { width: 11rem; transition: width 0.25s ease; }
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__inner { width: min(30rem, 48vw); }
+  .md-search__scrollwrap { width: 100% !important; }
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__scrollwrap { max-height: 60vh; }
+  .wiki-header .md-search__form { background: #fff; border: 1px solid #e5e7eb; box-shadow: none; }
+  .wiki-header .md-search__form:hover { background: #fff; border-color: #d1d5db; }
+  .wiki-header .md-search__input { color: #2d3436; }
+  .wiki-header .md-search__input::placeholder { color: #6b7280; }
+  .wiki-header .md-search__icon { color: #6b7280; }
+}
+
+/* side panes start below the taller header */
+@media screen and (min-width: 60em) { .md-sidebar { top: var(--wiki-hh); } }
+
+/* wiki name at the top left of the header (only on the wiki; the main site's links
+   stay exactly where they are). Desktop only: smaller screens show it in the menu. */
+.wiki-title { display: none; }
+@media screen and (min-width: 76.25em) {
+  .wiki-title {
+    display: block; position: relative; z-index: 1; margin-left: 0.6rem;
+    font-family: "Inter", -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap;
+    color: #2d3436; -webkit-font-smoothing: antialiased;
+  }
+  .wiki-title { transition: color 0.15s ease; }
+  .wiki-title:hover { color: #4a6fa5; }
+}
+
+/* No "Back to top" button on phones and small tablets */
+@media screen and (max-width: 59.984375em) {
+  .md-top { display: none; }
+}
+
+/* Side panes' scrollbars: the same mid grey as the page's own scrollbar, also under the
+   mouse (Material makes them a paler grey, and the accent colour on hover: the site's blue) */
+.md-sidebar__scrollwrap,
+.md-sidebar__scrollwrap:hover { scrollbar-color: rgba(0, 0, 0, 0.45) transparent; }
+.md-sidebar__scrollwrap::-webkit-scrollbar-thumb,
+.md-sidebar__scrollwrap::-webkit-scrollbar-thumb:hover { background-color: rgba(0, 0, 0, 0.45); }
+
+/* ---------- Fonts ----------
+   Inter and Roboto Mono, served from the main site (bbanar2.github.io/assets/fonts): the
+   files Google Fonts serves, in every character set it offers; a browser fetches a set
+   only when a page uses its characters. The theme would otherwise load them from Google's
+   servers (see the fonts block in overrides/main.html), which the page had to wait for on
+   every first visit, and the header with it. Upright Inter is the same file the main site
+   and the Paper Map use, so a visitor coming from them already has it. Upright Inter waits
+   for its font for a moment instead of showing in a stand-in and changing; italics and the
+   code font keep the theme's own behaviour (a stand-in if the font is late). */
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 300 700; font-display: fallback; src: url(https://bbanar2.github.io/assets/fonts/inter-italic-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 300 700; font-display: fallback; src: url(https://bbanar2.github.io/assets/fonts/inter-italic-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 300 700; font-display: fallback; src: url(https://bbanar2.github.io/assets/fonts/inter-italic-greek-ext.woff2) format('woff2'); unicode-range: U+1F00-1FFF; }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 300 700; font-display: fallback; src: url(https://bbanar2.github.io/assets/fonts/inter-italic-greek.woff2) format('woff2'); unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 300 700; font-display: fallback; src: url(https://bbanar2.github.io/assets/fonts/inter-italic-vietnamese.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 300 700; font-display: fallback; src: url(https://bbanar2.github.io/assets/fonts/inter-italic-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 300 700; font-display: fallback; src: url(https://bbanar2.github.io/assets/fonts/inter-italic-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 700; font-display: block; src: url(https://bbanar2.github.io/assets/fonts/inter-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 700; font-display: block; src: url(https://bbanar2.github.io/assets/fonts/inter-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 700; font-display: block; src: url(https://bbanar2.github.io/assets/fonts/inter-greek-ext.woff2) format('woff2'); unicode-range: U+1F00-1FFF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 700; font-display: block; src: url(https://bbanar2.github.io/assets/fonts/inter-greek.woff2) format('woff2'); unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 700; font-display: block; src: url(https://bbanar2.github.io/assets/fonts/inter-vietnamese.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 700; font-display: block; src: url(https://bbanar2.github.io/assets/fonts/inter-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 700; font-display: block; src: url(https://bbanar2.github.io/assets/fonts/inter-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Roboto Mono'; font-style: italic; font-weight: 400 700; font-display: fallback; src: url(https://bbanar2.github.io/assets/fonts/roboto-mono-italic-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'Roboto Mono'; font-style: italic; font-weight: 400 700; font-display: fallback; src: url(https://bbanar2.github.io/assets/fonts/roboto-mono-italic-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Roboto Mono'; font-style: italic; font-weight: 400 700; font-display: fallback; src: url(https://bbanar2.github.io/assets/fonts/roboto-mono-italic-greek.woff2) format('woff2'); unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
+@font-face { font-family: 'Roboto Mono'; font-style: italic; font-weight: 400 700; font-display: fallback; src: url(https://bbanar2.github.io/assets/fonts/roboto-mono-italic-vietnamese.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Roboto Mono'; font-style: italic; font-weight: 400 700; font-display: fallback; src: url(https://bbanar2.github.io/assets/fonts/roboto-mono-italic-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Roboto Mono'; font-style: italic; font-weight: 400 700; font-display: fallback; src: url(https://bbanar2.github.io/assets/fonts/roboto-mono-italic-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Roboto Mono'; font-style: normal; font-weight: 400 700; font-display: fallback; src: url(https://bbanar2.github.io/assets/fonts/roboto-mono-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'Roboto Mono'; font-style: normal; font-weight: 400 700; font-display: fallback; src: url(https://bbanar2.github.io/assets/fonts/roboto-mono-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Roboto Mono'; font-style: normal; font-weight: 400 700; font-display: fallback; src: url(https://bbanar2.github.io/assets/fonts/roboto-mono-greek.woff2) format('woff2'); unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
+@font-face { font-family: 'Roboto Mono'; font-style: normal; font-weight: 400 700; font-display: fallback; src: url(https://bbanar2.github.io/assets/fonts/roboto-mono-vietnamese.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Roboto Mono'; font-style: normal; font-weight: 400 700; font-display: fallback; src: url(https://bbanar2.github.io/assets/fonts/roboto-mono-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Roboto Mono'; font-style: normal; font-weight: 400 700; font-display: fallback; src: url(https://bbanar2.github.io/assets/fonts/roboto-mono-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
